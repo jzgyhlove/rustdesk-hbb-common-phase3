@@ -23,6 +23,7 @@ message PunchHoleRequest {
   ConnType conn_type = 4;
   string token = 5;
   string version = 6;
+  string auth_ticket = 50;
 }
 
 message PunchHole { 
@@ -109,6 +110,7 @@ message RequestRelay {
   string licence_key = 6;
   ConnType conn_type = 7;
   string token = 8;
+  string auth_ticket = 50;
 }
 
 message RelayResponse {
