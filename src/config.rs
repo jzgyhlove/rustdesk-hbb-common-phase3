@@ -1069,6 +1069,11 @@ impl Config {
     }
 
     pub fn get_rendezvous_server() -> String {
+        // Phase 5: compile-time pinned value has the highest priority and cannot be overridden
+        // by RustDesk2.toml, EXE_RENDEZVOUS_SERVER or environment variables.
+        if let Some(pinned) = crate::PINNED_RENDEZVOUS_SERVER {
+            return pinned.to_owned();
+        }
         let mut rendezvous_server = EXE_RENDEZVOUS_SERVER.read().unwrap().clone();
         if rendezvous_server.is_empty() {
             rendezvous_server = Self::get_option("custom-rendezvous-server");
@@ -1092,6 +1097,10 @@ impl Config {
     }
 
     pub fn get_rendezvous_servers() -> Vec<String> {
+        // Phase 5: compile-time pinned value has the highest priority.
+        if let Some(pinned) = crate::PINNED_RENDEZVOUS_SERVER {
+            return vec![pinned.to_owned()];
+        }
         let s = EXE_RENDEZVOUS_SERVER.read().unwrap().clone();
         if !s.is_empty() {
             return vec![s];

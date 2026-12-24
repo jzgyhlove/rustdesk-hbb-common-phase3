@@ -2,6 +2,13 @@ pub mod compress;
 pub mod protos;
 pub use bytes;
 use config::Config;
+/// Phase 5: compile-time pinned rendezvous/relay servers, RS public key and Auth API configuration.
+/// These values are injected at build time by the build system and override all runtime settings
+/// (RustDesk2.toml, EXE_RENDEZVOUS_SERVER, environment variables).
+pub const PINNED_RENDEZVOUS_SERVER: Option<&str> =
+    option_env!("CUSTOM_RENDEZVOUS_SERVER").filter(|s| !s.is_empty());
+pub const PINNED_RELAY_SERVER: Option<&str> =
+    option_env!("CUSTOM_RELAY_SERVER").filter(|s| !s.is_empty());
 pub use futures;
 pub use protobuf;
 pub use protos::rendezvous as rendezvous_proto;
